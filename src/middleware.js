@@ -1,20 +1,10 @@
 import { NextResponse } from 'next/server';
 
 export function middleware(request) {
-  const token = request.cookies.get('accessToken')?.value;
-  const isLoginPage = request.nextUrl.pathname === '/login';
-
-  if (!token && !isLoginPage) {
-    return NextResponse.redirect(new URL('/login', request.url));
-  }
-
-  if (token && isLoginPage) {
-    return NextResponse.redirect(new URL('/dashboard', request.url));
-  }
-
+  // Auth is handled client-side via localStorage; middleware just passes through
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ['/dashboard/:path*', '/products/:path*', '/orders/:path*', '/login']
+  matcher: []
 };

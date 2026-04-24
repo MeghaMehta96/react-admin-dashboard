@@ -18,7 +18,7 @@ export default function LoginPage() {
 
     try {
       await authService.login(email, password);
-      router.push('/dashboard');
+      router.replace('/dashboard');
     } catch (err) {
       setError(err.response?.data?.error || 'Login failed. Please try again.');
     } finally {
